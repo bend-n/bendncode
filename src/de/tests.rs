@@ -1,6 +1,5 @@
 use std::collections::HashMap;
 
-use lsp_types::{CompletionRegistrationOptions, CompletionResponse};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::to_value;
 
@@ -20,6 +19,7 @@ where
             print!("{ch},");
         }
     }
+    println!("{:x?}", b);
     dbg!(from_bytes::<serde_json::Value>(&b).unwrap());
     // println!("{b:?}");
     let f = from_bytes::<X>(&b).unwrap_or_else(|e| {
