@@ -1,7 +1,6 @@
 use std::collections::HashMap;
 
-use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use serde_json::to_value;
+use serde::{Deserialize, Serialize};
 
 use crate::to_bytes;
 

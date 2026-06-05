@@ -32,6 +32,12 @@ pub enum Error {
     NotTag(u8),
     #[error("out of range")]
     Overflow,
+    #[error(
+        "the length provided in the data stream {0} is different from the hint serde provided {1}"
+    )]
+    IncoherentLen(usize, usize),
+    #[error(transparent)]
+    TryFromIntError(#[from] std::num::TryFromIntError),
 }
 
 impl serde::ser::Error for Error {
